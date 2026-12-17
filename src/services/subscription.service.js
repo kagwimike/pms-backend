@@ -28,7 +28,17 @@ class SubscriptionService {
       });
     }
 
-    return plans;
+    return plans.map((p) => {
+      const plan = p.toJSON ? p.toJSON() : { ...p };
+      if (typeof plan.features === 'string') {
+        try {
+          plan.features = JSON.parse(plan.features);
+        } catch (e) {
+          plan.features = [];
+        }
+      }
+      return plan;
+    });
   }
 
   /**
@@ -107,7 +117,15 @@ class SubscriptionService {
       }
     }
 
-    const plan = sub.plan || (await SubscriptionPlan.findOne({ where: { code: sub.plan_code } }));
+    const planRaw = sub.plan || (await SubscriptionPlan.findOne({ where: { code: sub.plan_code } }));
+    const plan = planRaw && planRaw.toJSON ? planRaw.toJSON() : (planRaw ? { ...planRaw } : null);
+    if (plan && typeof plan.features === 'string') {
+      try {
+        plan.features = JSON.parse(plan.features);
+      } catch (e) {
+        plan.features = [];
+      }
+    }
     const maxUnits = plan ? plan.max_units : 25;
     const maxStaff = plan ? plan.max_staff : 1;
 

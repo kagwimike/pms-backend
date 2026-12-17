@@ -62,7 +62,7 @@ const verifyGoogleTokenAndLogin = async (token, requestedRole = null) => {
     }
 
     // Determine target role (defaulting to OWNER if none specified or on login)
-    const validRoles = ['ADMIN', 'OWNER', 'TENANT', 'CARETAKER', 'AGENT', 'VENDOR'];
+    const validRoles = ['OWNER', 'TENANT', 'GUEST'];
     let roleToAssign = 'OWNER';
     if (requestedRole) {
       const normalized = requestedRole.toUpperCase().trim();

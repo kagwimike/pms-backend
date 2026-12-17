@@ -23,6 +23,16 @@ module.exports = {
 
   // Public base URL of this API (used to build gateway callback URLs)
   publicBaseUrl: process.env.PUBLIC_BASE_URL || "",
+  frontendBaseUrl: process.env.FRONTEND_BASE_URL || "",
+
+  smtp: {
+    host: process.env.SMTP_HOST || "",
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === "true",
+    user: process.env.SMTP_USER || "",
+    password: process.env.SMTP_PASSWORD || "",
+    from: process.env.SMTP_FROM || "",
+  },
 
   // ─── M-Pesa (Safaricom Daraja) ───
   mpesa: {

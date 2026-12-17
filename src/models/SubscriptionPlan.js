@@ -59,6 +59,28 @@ const SubscriptionPlan = sequelize.define('SubscriptionPlan', {
   features: {
     type: DataTypes.JSON,
     allowNull: true,
+    get() {
+      const raw = this.getDataValue('features');
+      if (typeof raw === 'string') {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return [];
+        }
+      }
+      return raw || [];
+    },
+    set(val) {
+      if (typeof val === 'string') {
+        try {
+          this.setDataValue('features', JSON.parse(val));
+          return;
+        } catch (e) {
+          // fallback to raw string if not JSON
+        }
+      }
+      this.setDataValue('features', val);
+    },
     comment: 'Array of feature bullet strings for frontend UI display',
   },
   is_popular: {
